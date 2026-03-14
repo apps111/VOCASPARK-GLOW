@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VocaSpark &amp; Glow — Solusi Kimia Terapan Kelas Industri</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sora: ['Sora', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.1); }
+    }
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .anim-fade-up { animation: fadeUp 0.8s ease-out forwards; opacity: 0; }
+    .anim-scale-in { animation: scaleIn 0.6s ease-out forwards; opacity: 0; }
+    .anim-slide-right { animation: slideRight 0.7s ease-out forwards; opacity: 0; }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+    .delay-7 { animation-delay: 0.7s; }
+    .delay-8 { animation-delay: 0.8s; }
+    
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-glow::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+    }
+    .btn-glow:hover::after {
+      left: 100%;
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .blog-card-img {
+      transition: transform 0.5s ease;
+    }
+    .blog-card:hover .blog-card-img {
+      transform: scale(1.05);
+    }
+    
+    .stat-card {
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    
+    .product-icon {
+      transition: transform 0.3s ease;
+    }
+    .card-hover:hover .product-icon {
+      transform: rotate(-5deg) scale(1.1);
+    }
+
+    .section-visible .anim-fade-up,
+    .section-visible .anim-scale-in,
+    .section-visible .anim-slide-right {
+      animation-play-state: running;
+    }
+
+    .scroll-smooth { scroll-behavior: smooth; }
+
+    /* Blog article styles */
+    .blog-content h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .blog-content p { margin-bottom: 1rem; line-height: 1.8; }
+    .blog-content ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
+    .blog-content li { margin-bottom: 1rem; line-height: 1.8; }
+    .blog-content strong { font-weight: 600; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto scroll-smooth" style="background-color: #0a0a0f;">
+  <!-- Navigation -->
+  <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05);">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+     <a href="#hero" class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('landing')">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #6ee7b7, #3b82f6);">
+       <span class="text-white font-bold text-sm sm:text-lg font-sora">V</span>
+      </div><span id="nav-brand" class="text-white font-bold text-base sm:text-lg font-sora">VocaSpark</span> <span class="text-xs font-medium px-2 py-0.5 rounded-full font-jakarta" style="background: linear-gradient(135deg, #6ee7b7, #3b82f6); color: #0a0a0f;">&amp; Glow</span> </a> <!-- Desktop Nav -->
+     <div class="hidden md:flex items-center gap-8">
+      <a href="#hero" class="nav-link text-sm font-medium font-jakarta text-gray-300 hover:text-white" style="cursor:pointer;" onclick="navigateTo('landing')">Beranda</a> <a href="#products" class="nav-link text-sm font-medium font-jakarta text-gray-300 hover:text-white" style="cursor:pointer;">Produk</a> <a href="#about" class="nav-link text-sm font-medium font-jakarta text-gray-300 hover:text-white" style="cursor:pointer;">Tentang</a> <a class="nav-link text-sm font-medium font-jakarta text-gray-300 hover:text-white" style="cursor:pointer;" onclick="navigateTo('blog')">Blog</a> <a href="#faq" class="nav-link text-sm font-medium font-jakarta text-gray-300 hover:text-white" style="cursor:pointer;">FAQ</a> <a id="nav-cta" class="btn-glow px-5 py-2.5 rounded-full text-sm font-semibold font-jakarta text-white cursor-pointer" style="background: linear-gradient(135deg, #6ee7b7, #3b82f6);" onclick="openWhatsApp()"> Pesan Sekarang </a>
+     </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="md:hidden text-white p-2" onclick="toggleMobileMenu()" aria-label="Toggle menu"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden pb-4">
+     <div class="flex flex-col gap-3 pt-2">
+      <a href="#hero" class="text-sm font-medium font-jakarta text-gray-300 py-2" onclick="navigateTo('landing'); closeMobileMenu();">Beranda</a> <a href="#products" class="text-sm font-medium font-jakarta text-gray-300 py-2" onclick="closeMobileMenu();">Produk</a> <a href="#about" class="text-sm font-medium font-jakarta text-gray-300 py-2" onclick="closeMobileMenu();">Tentang</a> <a class="text-sm font-medium font-jakarta text-gray-300 py-2 cursor-pointer" onclick="navigateTo('blog'); closeMobileMenu();">Blog</a> <a href="#faq" class="text-sm font-medium font-jakarta text-gray-300 py-2" onclick="closeMobileMenu();">FAQ</a> <a class="btn-glow px-5 py-2.5 rounded-full text-sm font-semibold font-jakarta text-white text-center cursor-pointer" style="background: linear-gradient(135deg, #6ee7b7, #3b82f6);" onclick="openWhatsApp()">Pesan Sekarang</a>
+     </div>
+    </div>
+   </div>
+  </nav><!-- =================== LANDING PAGE =================== -->
+  <div id="landing-page" class="w-full">
+   <!-- Hero Section -->
+   <section id="hero" class="relative w-full overflow-hidden pt-24 sm:pt-32 pb-16 sm:pb-24" style="min-height: 90%;">
+    <div class="glow-orb" style="width:500px;height:500px;top:-100px;right:-100px;background:#6ee7b7;"></div>
+    <div class="glow-orb" style="width:400px;height:400px;bottom:-50px;left:-100px;background:#3b82f6;animation-delay:3s;"></div>
+    <div class="glow-orb" style="width:300px;height:300px;top:40%;left:50%;background:#a78bfa;animation-delay:5s;"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+     <div class="anim-scale-in delay-1 inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 sm:mb-8" style="background: rgba(110,231,183,0.1); border: 1px solid rgba(110,231,183,0.2);">
+      <span class="w-2 h-2 rounded-full" style="background:#6ee7b7;"></span> <span class="text-xs sm:text-sm font-medium font-jakarta" style="color:#6ee7b7;">Produk Inovatif Karya Siswa SMK N 8 Purworejo</span>
+     </div>
+     <h1 id="hero-headline" class="anim-fade-up delay-2 text-3xl sm:text-5xl lg:text-7xl font-extrabold font-sora leading-tight mb-4 sm:mb-6" style="color: white;">Upgrade Gaya Hidupmu dengan <br class="hidden sm:block"><span style="background: linear-gradient(135deg, #6ee7b7, #3b82f6, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solusi Kimia Terapan</span><br>
+       Kelas Industri!</h1>
+     <p id="hero-subheadline" class="anim-fade-up delay-3 text-base sm:text-lg lg:text-xl font-jakarta leading-relaxed max-w-3xl mb-8 sm:mb-10" style="color: #94a3b8;">Dari perawatan motor yang kinclong sampai wajah yang glowing. Produk lokal karya siswa SMK dengan kualitas premium dan harga ramah pelajar.</p>
+     <div class="anim-fade-up delay-4 flex flex-col sm:flex-row gap-3 sm:gap-4">
+      <a href="#products" class="btn-glow px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base font-semibold font-jakarta text-white flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #6ee7b7, #3b82f6);"> <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> Lihat Katalog Produk </a> <a class="btn-glow px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base font-semibold font-jakarta flex items-center justify-center gap-2 cursor-pointer" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" onclick="openWhatsApp()"> <i data-lucide="message-circle" style="width:18px;height:18px;color:#6ee7b7;"></i> Pesan via WhatsApp </a>
+     </div><!-- Floating product previews -->
+     <div class="anim-fade-up delay-6 mt-12 sm:mt-16 grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl w-full">
+      <div class="rounded-2xl p-4 sm:p-6 text-center" style="background: rgba(110,231,183,0.05); border: 1px solid rgba(110,231,183,0.1);">
+       <div class="text-3xl sm:text-4xl mb-2">
+        🧴
+       </div><span class="text-xs sm:text-sm font-medium font-jakarta" style="color:#6ee7b7;">Skincare</span>
+      </div>
+      <div class="rounded-2xl p-4 sm:p-6 text-center" style="background: rgba(59,130,246,0.05); border: 1px solid rgba(59,130,246,0.1);">
+       <div class="text-3xl sm:text-4xl mb-2">
+        🏍️
+       </div><span class="text-xs sm:text-sm font-medium font-jakarta" style="color:#3b82f6;">Auto-Care</span>
+      </div>
+      <div class="rounded-2xl p-4 sm:p-6 text-center" style="background: rgba(167,139,250,0.05); border: 1px solid rgba(167,139,250,0.1);">
+       <div class="text-3xl sm:text-4xl mb-2">
+        🍃
+       </div><span class="text-xs sm:text-sm font-medium font-jakarta" style="color:#a78bfa;">Aroma</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Problem Section -->
+   <section class="w-full py-16 sm:py-24 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <div class="anim-fade-up rounded-3xl p-8 sm:p-12 relative overflow-hidden" style="background: linear-gradient(135deg, rgba(239,68,68,0.05), rgba(251,146,60,0.05)); border: 1px solid rgba(239,68,68,0.1);">
+      <div class="text-4xl sm:text-5xl mb-4 sm:mb-6">
+       😤
+      </div>
+      <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold font-sora mb-4 sm:mb-6" style="color: white;">Pernah Mengalami Ini?</h2>
+      <p class="text-base sm:text-lg font-jakarta leading-relaxed" style="color: #cbd5e1;">"Bosan dengan motor yang <strong style="color:#f87171;">kusam</strong> meskipun sudah dicuci? Atau pusing cari skincare berkualitas tapi harganya <strong style="color:#f87171;">selangit</strong>? Kami paham masalahmu."</p>
+      <div class="mt-6 sm:mt-8 flex flex-wrap justify-center gap-3">
+       <span class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium font-jakarta" style="background:rgba(239,68,68,0.1);color:#fca5a5;border:1px solid rgba(239,68,68,0.2);">Motor cepat kotor</span> <span class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium font-jakarta" style="background:rgba(239,68,68,0.1);color:#fca5a5;border:1px solid rgba(239,68,68,0.2);">Skincare mahal</span> <span class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium font-jakarta" style="background:rgba(239,68,68,0.1);color:#fca5a5;border:1px solid rgba(239,68,68,0.2);">Sabun bikin iritasi</span> <span class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium font-jakarta" style="background:rgba(239,68,68,0.1);color:#fca5a5;border:1px solid rgba(239,68,68,0.2);">Mobil bau apek</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Products Section -->
+   <section id="products" class="w-full py-16 sm:py-24 relative">
+    <div class="glow-orb" style="width:400px;height:400px;top:20%;right:-150px;background:#3b82f6;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+     <div class="text-center mb-12 sm:mb-16">
+      <span class="anim-scale-in inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium font-jakarta mb-4" style="background:rgba(59,130,246,0.1);color:#60a5fa;border:1px solid rgba(59,130,246,0.2);">Solusi Kami</span>
+      <h2 class="anim-fade-up delay-1 text-2xl sm:text-3xl lg:text-5xl font-bold font-sora mb-4" style="color:white;">Produk <span style="background:linear-gradient(135deg,#6ee7b7,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">VocaSpark &amp; Glow</span></h2>
+      <p class="anim-fade-up delay-2 text-sm sm:text-base font-jakarta max-w-2xl mx-auto" style="color:#94a3b8;">Diformulasikan dengan riset mandiri siswa SMK, diproduksi dengan standar kualitas tinggi.</p>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <!-- Product 1 -->
+      <div class="card-hover rounded-2xl p-6 sm:p-8 anim-fade-up delay-3" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+       <div class="product-icon w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-4 sm:mb-6" style="background:linear-gradient(135deg,rgba(110,231,183,0.2),rgba(110,231,183,0.05));">
+        <span class="text-2xl sm:text-3xl">🫧</span>
+       </div>
+       <h3 class="text-lg sm:text-xl font-bold font-sora mb-2 sm:mb-3" style="color:white;">Smart Cleaning</h3>
+       <p class="text-xs sm:text-sm font-jakarta leading-relaxed mb-4" style="color:#94a3b8;">Sabun cuci piring ultra-konsentrat yang ramah lingkungan. Efektif angkat lemak, lembut di tangan.</p>
+       <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:rgba(110,231,183,0.1);color:#6ee7b7;">Eco-Friendly</span> <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:rgba(110,231,183,0.1);color:#6ee7b7;">pH Balance</span>
+       </div>
+      </div><!-- Product 2 -->
+      <div class="card-hover rounded-2xl p-6 sm:p-8 anim-fade-up delay-4" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+       <div class="product-icon w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-4 sm:mb-6" style="background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(59,130,246,0.05));">
+        <span class="text-2xl sm:text-3xl">✨</span>
+       </div>
+       <h3 class="text-lg sm:text-xl font-bold font-sora mb-2 sm:mb-3" style="color:white;">Auto-Shine Tech</h3>
+       <p class="text-xs sm:text-sm font-jakarta leading-relaxed mb-4" style="color:#94a3b8;">Pengkilat motor dengan efek daun talas (hydrophobic). Air dan debu tidak mudah menempel.</p>
+       <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:rgba(59,130,246,0.1);color:#60a5fa;">Nano-Polymer</span> <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:rgba(59,130,246,0.1);color:#60a5fa;">Hydrophobic</span>
+       </div>
+      </div><!-- Product 3 -->
+      <div class="card-hover rounded-2xl p-6 sm:p-8 anim-fade-up delay-5" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+       <div class="product-icon w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-4 sm:mb-6" style="background:linear-gradient(135deg,rgba(167,139,250,0.2),rgba(167,139,250,0.05));">
+        <span class="text-2xl sm:text-3xl">🧴</span>
+       </div>
+       <h3 class="text-lg sm:text-xl font-bold font-sora mb-2 sm:mb-3" style="color:white;">Radiance Serum</h3>
+       <p class="text-xs sm:text-sm font-jakarta leading-relaxed mb-4" style="color:#94a3b8;">Skincare berbahan aktif premium untuk nutrisi kulit maksimal. Kembalikan kecerahan wajahmu.</p>
+       <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:rgba(167,139,250,0.1);color:#a78bfa;">Premium</span> <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:rgba(167,139,250,0.1);color:#a78bfa;">Konsentrat</span>
+       </div>
+      </div><!-- Product 4 -->
+      <div class="card-hover rounded-2xl p-6 sm:p-8 anim-fade-up delay-6" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+       <div class="product-icon w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-4 sm:mb-6" style="background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(251,191,36,0.05));">
+        <span class="text-2xl sm:text-3xl">🌿</span>
+       </div>
+       <h3 class="text-lg sm:text-xl font-bold font-sora mb-2 sm:mb-3" style="color:white;">Mood Booster</h3>
+       <p class="text-xs sm:text-sm font-jakarta leading-relaxed mb-4" style="color:#94a3b8;">Pengharum mobil aromaterapi dengan minyak atsiri alami. Redakan stres saat berkendara.</p>
+       <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:rgba(251,191,36,0.1);color:#fbbf24;">Aromaterapi</span> <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:rgba(251,191,36,0.1);color:#fbbf24;">Alami</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Stats Section -->
+   <section class="w-full py-16 sm:py-20 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+      <div class="stat-card anim-fade-up delay-2 rounded-2xl p-6 sm:p-8 text-center" style="background:rgba(110,231,183,0.03);">
+       <div id="stat-months" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sora mb-2" style="background:linear-gradient(135deg,#6ee7b7,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+        3+
+       </div>
+       <p class="text-xs sm:text-sm font-medium font-jakarta" style="color:#94a3b8;">Bulan Beroperasi Secara Mandiri</p>
+      </div>
+      <div class="stat-card anim-fade-up delay-3 rounded-2xl p-6 sm:p-8 text-center" style="background:rgba(59,130,246,0.03);">
+       <div id="stat-products" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sora mb-2" style="background:linear-gradient(135deg,#3b82f6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+        1000+
+       </div>
+       <p class="text-xs sm:text-sm font-medium font-jakarta" style="color:#94a3b8;">Produk Terjual di Wilayah Lokal</p>
+      </div>
+      <div class="stat-card anim-fade-up delay-4 rounded-2xl p-6 sm:p-8 text-center" style="background:rgba(167,139,250,0.03);">
+       <div id="stat-satisfaction" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sora mb-2" style="background:linear-gradient(135deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+        99%
+       </div>
+       <p class="text-xs sm:text-sm font-medium font-jakarta" style="color:#94a3b8;">Pelanggan Puas dengan Hasilnya</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="w-full py-16 sm:py-24 relative">
+    <div class="glow-orb" style="width:350px;height:350px;bottom:0;left:-100px;background:#a78bfa;animation-delay:2s;"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+      <div>
+       <span class="anim-scale-in inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium font-jakarta mb-4" style="background:rgba(167,139,250,0.1);color:#a78bfa;border:1px solid rgba(167,139,250,0.2);">Tentang Kami</span>
+       <h2 class="anim-fade-up delay-1 text-2xl sm:text-3xl lg:text-4xl font-bold font-sora mb-4 sm:mb-6" style="color:white;">Inovasi Dimulai dari <span style="color:#a78bfa;">Bangku Sekolah</span></h2>
+       <p id="about-text" class="anim-fade-up delay-2 text-sm sm:text-base font-jakarta leading-relaxed mb-6" style="color:#94a3b8;">Kami bukan sekadar menjual produk kimia; kami menjual Inovasi Siswa. Dengan memanfaatkan kekuatan konten kreatif Gen-Z dan riset mandiri, VocaSpark &amp; Glow hadir sebagai bukti bahwa kemandirian ekonomi bisa dimulai dari bangku sekolah.</p>
+       <div class="anim-fade-up delay-3 space-y-3 sm:space-y-4">
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(110,231,183,0.1);">
+          <i data-lucide="flask-conical" style="width:16px;height:16px;color:#6ee7b7;"></i>
+         </div>
+         <div>
+          <h4 class="text-sm font-semibold font-sora" style="color:white;">Riset Mandiri</h4>
+          <p class="text-xs font-jakarta" style="color:#64748b;">Formulasi dikembangkan melalui eksperimen laboratorium sekolah</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(59,130,246,0.1);">
+          <i data-lucide="leaf" style="width:16px;height:16px;color:#3b82f6;"></i>
+         </div>
+         <div>
+          <h4 class="text-sm font-semibold font-sora" style="color:white;">Ramah Lingkungan</h4>
+          <p class="text-xs font-jakarta" style="color:#64748b;">Bahan-bahan yang aman dan tidak merusak ekosistem</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(167,139,250,0.1);">
+          <i data-lucide="wallet" style="width:16px;height:16px;color:#a78bfa;"></i>
+         </div>
+         <div>
+          <h4 class="text-sm font-semibold font-sora" style="color:white;">Harga Ramah Pelajar</h4>
+          <p class="text-xs font-jakarta" style="color:#64748b;">Kualitas premium tanpa menguras kantong</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="anim-scale-in delay-4 rounded-3xl p-8 sm:p-10 relative overflow-hidden" style="background:linear-gradient(135deg,rgba(110,231,183,0.05),rgba(59,130,246,0.05),rgba(167,139,250,0.05));border:1px solid rgba(255,255,255,0.06);">
+       <div class="text-center">
+        <div class="text-6xl sm:text-7xl mb-4">
+         🔬
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold font-sora mb-3" style="color:white;">"Dari Lab ke Pasar"</h3>
+        <p class="text-xs sm:text-sm font-jakarta" style="color:#94a3b8;">Setiap produk VocaSpark &amp; Glow melewati proses riset, uji coba, dan quality control yang ketat sebelum sampai ke tangan pelanggan.</p>
+        <div class="mt-6 flex justify-center gap-4 text-3xl">
+         <span>⚗️</span><span>→</span><span>📊</span><span>→</span><span>✅</span><span>→</span><span>📦</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Blog Preview Section (on Landing) -->
+   <section id="blog-preview" class="w-full py-16 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium font-jakarta mb-4" style="background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.2);">Blog &amp; Tips</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-sora mb-4" style="color:white;">Artikel Terbaru</h2>
+      <p class="text-sm sm:text-base font-jakarta max-w-xl mx-auto" style="color:#94a3b8;">Tips &amp; trik perawatan dari tim VocaSpark &amp; Glow</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Blog Card 1 (main) -->
+      <div class="blog-card card-hover md:col-span-2 rounded-2xl overflow-hidden cursor-pointer" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);" onclick="navigateTo('article-1')">
+       <div class="overflow-hidden h-48 sm:h-64" style="background:linear-gradient(135deg,#0f172a,#1e3a5f,#1a1a2e);">
+        <div class="blog-card-img w-full h-full flex items-center justify-center">
+         <div class="text-center">
+          <div class="text-5xl sm:text-6xl mb-3">
+           🏍️✨
+          </div><span class="text-xs font-jakarta font-medium px-3 py-1 rounded-full" style="background:rgba(110,231,183,0.15);color:#6ee7b7;">Featured</span>
+         </div>
+        </div>
+       </div>
+       <div class="p-5 sm:p-7">
+        <div class="flex items-center gap-3 mb-3">
+         <span class="text-xs font-jakarta" style="color:#64748b;">12 Jan 2025</span> <span class="w-1 h-1 rounded-full" style="background:#334155;"></span> <span class="text-xs font-jakarta" style="color:#64748b;">5 min read</span>
+        </div>
+        <h3 class="text-base sm:text-xl font-bold font-sora mb-2" style="color:white;">5 Rahasia Merawat Kendaraan dan Wajah Agar Tetap "Glow Up" Setiap Hari!</h3>
+        <p class="text-xs sm:text-sm font-jakarta" style="color:#94a3b8;">Tips praktis merawat motor dan kulit wajahmu agar selalu tampil prima...</p>
+       </div>
+      </div><!-- Blog Card 2 -->
+      <div class="space-y-6">
+       <div class="blog-card card-hover rounded-2xl overflow-hidden cursor-pointer" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);" onclick="navigateTo('article-2')">
+        <div class="overflow-hidden h-32" style="background:linear-gradient(135deg,#1a0a2e,#2d1b69);">
+         <div class="blog-card-img w-full h-full flex items-center justify-center">
+          <span class="text-4xl">🧪</span>
+         </div>
+        </div>
+        <div class="p-4 sm:p-5">
+         <span class="text-xs font-jakarta" style="color:#64748b;">5 Jan 2025</span>
+         <h3 class="text-sm sm:text-base font-bold font-sora mt-2" style="color:white;">Apa Itu Efek Daun Talas? Teknologi di Balik Auto-Shine</h3>
+        </div>
+       </div>
+       <div class="blog-card card-hover rounded-2xl overflow-hidden cursor-pointer" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);" onclick="navigateTo('article-3')">
+        <div class="overflow-hidden h-32" style="background:linear-gradient(135deg,#0a2e1a,#1b6940);">
+         <div class="blog-card-img w-full h-full flex items-center justify-center">
+          <span class="text-4xl">🌱</span>
+         </div>
+        </div>
+        <div class="p-4 sm:p-5">
+         <span class="text-xs font-jakarta" style="color:#64748b;">28 Dec 2024</span>
+         <h3 class="text-sm sm:text-base font-bold font-sora mt-2" style="color:white;">Mengapa Produk Ramah Lingkungan Itu Penting?</h3>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="text-center mt-8 sm:mt-10">
+      <a class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold font-jakarta cursor-pointer" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:white;" onclick="navigateTo('blog')"> Lihat Semua Artikel <i data-lucide="arrow-right" style="width:16px;height:16px;"></i> </a>
+     </div>
+    </div>
+   </section><!-- FAQ Section -->
+   <section id="faq" class="w-full py-16 sm:py-24 relative">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium font-jakarta mb-4" style="background:rgba(110,231,183,0.1);color:#6ee7b7;border:1px solid rgba(110,231,183,0.2);">FAQ</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-sora" style="color:white;">Pertanyaan Umum</h2>
+     </div>
+     <div class="space-y-3" id="faq-container">
+      <!-- FAQs will be rendered by JS -->
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section class="w-full py-16 sm:py-24 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="rounded-3xl p-8 sm:p-12 lg:p-16 text-center relative overflow-hidden" style="background:linear-gradient(135deg,rgba(110,231,183,0.08),rgba(59,130,246,0.08),rgba(167,139,250,0.08));border:1px solid rgba(255,255,255,0.06);">
+      <div class="glow-orb" style="width:200px;height:200px;top:-50px;right:-50px;background:#6ee7b7;opacity:0.1;"></div>
+      <div class="relative z-10">
+       <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-sora mb-4" style="color:white;">Siap untuk <span style="background:linear-gradient(135deg,#6ee7b7,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Glow Up</span>?</h2>
+       <p class="text-sm sm:text-base font-jakarta mb-8 max-w-xl mx-auto" style="color:#94a3b8;">Dapatkan produk VocaSpark &amp; Glow sekarang dan rasakan perbedaannya. Hubungi kami untuk konsultasi gratis!</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a class="btn-glow px-8 py-4 rounded-full text-sm sm:text-base font-semibold font-jakarta text-white flex items-center justify-center gap-2 cursor-pointer" style="background:linear-gradient(135deg,#6ee7b7,#3b82f6);" onclick="openWhatsApp()"> <i data-lucide="message-circle" style="width:18px;height:18px;"></i> Chat via WhatsApp </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- =================== BLOG PAGE =================== -->
+  <div id="blog-page" class="w-full hidden">
+   <div class="pt-24 sm:pt-32 pb-16 sm:pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="mb-12 text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium font-jakarta mb-4" style="background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.2);">Blog &amp; Tips</span>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-sora mb-4" style="color:white;">Insight dari Tim <span style="background:linear-gradient(135deg,#6ee7b7,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">VocaSpark</span></h1>
+      <p class="text-sm sm:text-base font-jakarta" style="color:#94a3b8;">Tips perawatan, ilmu kimia terapan, dan cerita di balik produk kami.</p>
+     </div>
+     <div class="space-y-6" id="blog-list">
+      <!-- Blog list rendered by JS -->
+     </div>
+    </div>
+   </div>
+  </div><!-- =================== ARTICLE PAGE =================== -->
+  <div id="article-page" class="w-full hidden">
+   <div class="pt-24 sm:pt-32 pb-16 sm:pb-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+     <a class="inline-flex items-center gap-2 text-sm font-jakarta mb-8 cursor-pointer" style="color:#6ee7b7;" onclick="navigateTo('blog')"> <i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Kembali ke Blog </a>
+     <div id="article-content">
+      <!-- Article rendered by JS -->
+     </div>
+    </div>
+   </div>
+  </div><!-- Footer -->
+  <footer class="w-full py-10 sm:py-12" style="border-top:1px solid rgba(255,255,255,0.05);">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
+     <div>
+      <div class="flex items-center gap-2 mb-4">
+       <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6ee7b7,#3b82f6);">
+        <span class="text-white font-bold text-sm font-sora">V</span>
+       </div><span class="text-white font-bold font-sora">VocaSpark &amp; Glow</span>
+      </div>
+      <p class="text-xs font-jakarta" style="color:#64748b;">Solusi kimia terapan kelas industri karya siswa SMK. Inovasi dimulai dari bangku sekolah.</p>
+     </div>
+     <div>
+      <h4 class="text-sm font-semibold font-sora mb-3" style="color:white;">Menu</h4>
+      <div class="space-y-2">
+       <a href="#hero" class="block text-xs font-jakarta cursor-pointer" style="color:#64748b;" onclick="navigateTo('landing')">Beranda</a> <a href="#products" class="block text-xs font-jakarta cursor-pointer" style="color:#64748b;">Produk</a> <a class="block text-xs font-jakarta cursor-pointer" style="color:#64748b;" onclick="navigateTo('blog')">Blog</a> <a href="#faq" class="block text-xs font-jakarta cursor-pointer" style="color:#64748b;">FAQ</a>
+      </div>
+     </div>
+     <div>
+      <h4 class="text-sm font-semibold font-sora mb-3" style="color:white;">Kontak</h4><a class="flex items-center gap-2 text-xs font-jakarta cursor-pointer" style="color:#64748b;" onclick="openWhatsApp()"> <i data-lucide="message-circle" style="width:14px;height:14px;color:#6ee7b7;"></i> WhatsApp Business </a>
+     </div>
+    </div>
+    <div class="pt-6" style="border-top:1px solid rgba(255,255,255,0.05);">
+     <p class="text-center text-xs font-jakarta" style="color:#334155;">© 2025 VocaSpark &amp; Glow. Semua Hak Dilindungi. Produk Inovasi Siswa SMK.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+    // ===== CONFIG & SDK =====
+    const defaultConfig = {
+      background_color: '#0a0a0f',
+      surface_color: '#111118',
+      text_color: '#e2e8f0',
+      primary_action_color: '#6ee7b7',
+      secondary_action_color: '#3b82f6',
+      font_family: 'Sora',
+      font_size: 16,
+      hero_headline: 'Upgrade Gaya Hidupmu dengan Solusi Kimia Terapan Kelas Industri!',
+      hero_subheadline: 'Dari perawatan motor yang kinclong sampai wajah yang glowing. Produk lokal karya siswa SMK dengan kualitas premium dan harga ramah pelajar.',
+      stat_months: '3+',
+      stat_products: '1000+',
+      stat_satisfaction: '99%',
+      about_text: 'Kami bukan sekadar menjual produk kimia; kami menjual Inovasi Siswa. Dengan memanfaatkan kekuatan konten kreatif Gen-Z dan riset mandiri, VocaSpark & Glow hadir sebagai bukti bahwa kemandirian ekonomi bisa dimulai dari bangku sekolah.',
+      whatsapp_number: '6281234567890'
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      
+      // Background
+      document.body.style.backgroundColor = c.background_color;
+      
+      // Text colors
+      document.querySelectorAll('[style*="color: white"], [style*="color:white"]').forEach(el => {
+        el.style.color = c.text_color;
+      });
+      
+      // Font
+      const fontStack = `${c.font_family}, Sora, sans-serif`;
+      document.querySelectorAll('.font-sora').forEach(el => {
+        el.style.fontFamily = fontStack;
+      });
+      const bodyFontStack = `${c.font_family}, Plus Jakarta Sans, sans-serif`;
+      document.querySelectorAll('.font-jakarta').forEach(el => {
+        el.style.fontFamily = bodyFontStack;
+      });
+      
+      // Font size scaling
+      const base = c.font_size;
+      const heroHL = document.getElementById('hero-headline');
+      if (heroHL) heroHL.style.fontSize = `${base * 3}px`;
+      const heroSub = document.getElementById('hero-subheadline');
+      if (heroSub) heroSub.style.fontSize = `${base * 1.15}px`;
+      
+      // Editable text
+      const heroHLEl = document.getElementById('hero-headline');
+      if (heroHLEl) {
+        heroHLEl.innerHTML = c.hero_headline.replace(
+          /(Solusi Kimia Terapan|Kelas Industri)/g,
+          '<span style="background:linear-gradient(135deg,#6ee7b7,#3b82f6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">$1</span>'
+        );
+      }
+      const heroSubEl = document.getElementById('hero-subheadline');
+      if (heroSubEl) heroSubEl.textContent = c.hero_subheadline;
+      
+      const statM = document.getElementById('stat-months');
+      if (statM) statM.textContent = c.stat_months;
+      const statP = document.getElementById('stat-products');
+      if (statP) statP.textContent = c.stat_products;
+      const statS = document.getElementById('stat-satisfaction');
+      if (statS) statS.textContent = c.stat_satisfaction;
+      
+      const aboutEl = document.getElementById('about-text');
+      if (aboutEl) aboutEl.textContent = c.about_text;
+    }
+
+    // Element SDK init
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+            { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+          ['hero_subheadline', config.hero_subheadline || defaultConfig.hero_subheadline],
+          ['stat_months', config.stat_months || defaultConfig.stat_months],
+          ['stat_products', config.stat_products || defaultConfig.stat_products],
+          ['stat_satisfaction', config.stat_satisfaction || defaultConfig.stat_satisfaction],
+          ['about_text', config.about_text || defaultConfig.about_text],
+          ['whatsapp_number', config.whatsapp_number || defaultConfig.whatsapp_number],
+        ])
+      });
+    }
+
+    // ===== NAVIGATION =====
+    function navigateTo(page) {
+      const landing = document.getElementById('landing-page');
+      const blogPage = document.getElementById('blog-page');
+      const articlePage = document.getElementById('article-page');
+      
+      landing.classList.add('hidden');
+      blogPage.classList.add('hidden');
+      articlePage.classList.add('hidden');
+      
+      if (page === 'landing') {
+        landing.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (page === 'blog') {
+        blogPage.classList.remove('hidden');
+        renderBlogList();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (page.startsWith('article-')) {
+        articlePage.classList.remove('hidden');
+        renderArticle(page);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      
+      // Re-create icons for new content
+      setTimeout(() => lucide.createIcons(), 100);
+    }
+
+    // ===== MOBILE MENU =====
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    // ===== WHATSAPP =====
+    function openWhatsApp() {
+      const config = window.elementSdk ? window.elementSdk.config : {};
+      const num = config.whatsapp_number || defaultConfig.whatsapp_number;
+      window.open(`https://wa.me/${num}?text=Halo%20VocaSpark%20%26%20Glow!%20Saya%20tertarik%20dengan%20produk%20kalian.`, '_blank');
+    }
+
+    // ===== FAQ =====
+    const faqs = [
+      { q: 'Apakah produk VocaSpark aman digunakan?', a: 'Tentu! Semua produk kami telah melalui uji coba laboratorium dan menggunakan bahan-bahan yang aman. Formula kami dirancang dengan pH yang seimbang untuk keamanan pengguna.' },
+      { q: 'Berapa lama efek pengkilat motor bertahan?', a: 'Dengan penggunaan Auto-Shine Tech yang benar, efek hydrophobic (anti-air dan debu) bisa bertahan hingga 2-3 minggu tergantung kondisi penggunaan dan cuaca.' },
+      { q: 'Apakah Radiance Serum cocok untuk semua jenis kulit?', a: 'Radiance Serum kami diformulasikan untuk cocok dengan berbagai jenis kulit. Namun, kami selalu merekomendasikan melakukan patch test terlebih dahulu di area kecil kulit.' },
+      { q: 'Bagaimana cara memesan produk?', a: 'Kamu bisa langsung klik tombol "Pesan via WhatsApp" di halaman ini. Tim kami akan merespons dengan cepat dan membantu proses pemesanan.' },
+      { q: 'Apakah tersedia untuk pengiriman luar kota?', a: 'Saat ini kami melayani pengiriman di wilayah lokal. Untuk pengiriman luar kota, silakan hubungi kami via WhatsApp untuk informasi lebih lanjut.' },
+      { q: 'Apakah ada garansi kepuasan?', a: 'Kami memberikan jaminan kepuasan 100%. Jika kamu tidak puas dengan produk kami, hubungi kami dalam 7 hari setelah pembelian untuk solusi terbaik.' }
+    ];
+
+    function renderFAQ() {
+      const container = document.getElementById('faq-container');
+      if (!container) return;
+      container.innerHTML = faqs.map((faq, i) => `
+        <div class="faq-item rounded-xl overflow-hidden" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+          <button class="w-full flex items-center justify-between p-4 sm:p-5 text-left" onclick="toggleFAQ(${i})" aria-expanded="false">
+            <span class="text-sm sm:text-base font-semibold font-sora pr-4" style="color:white;">${faq.q}</span>
+            <i data-lucide="chevron-down" style="width:18px;height:18px;color:#64748b;flex-shrink:0;transition:transform 0.3s;" id="faq-icon-${i}"></i>
+          </button>
+          <div class="px-4 sm:px-5 overflow-hidden transition-all duration-300" style="max-height:0;" id="faq-answer-${i}">
+            <p class="text-xs sm:text-sm font-jakarta pb-4 sm:pb-5 leading-relaxed" style="color:#94a3b8;">${faq.a}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFAQ(index) {
+      const answer = document.getElementById(`faq-answer-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const isOpen = answer.style.maxHeight !== '0px' && answer.style.maxHeight !== '';
+      
+      // Close all
+      document.querySelectorAll('[id^="faq-answer-"]').forEach(el => el.style.maxHeight = '0px');
+      document.querySelectorAll('[id^="faq-icon-"]').forEach(el => el.style.transform = 'rotate(0deg)');
+      
+      if (!isOpen) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // ===== BLOG DATA =====
+    const articles = [
+      {
+        id: 'article-1',
+        title: '5 Rahasia Merawat Kendaraan dan Wajah Agar Tetap "Glow Up" Setiap Hari!',
+        date: '12 Jan 2025',
+        readTime: '5 min',
+        emoji: '🏍️✨',
+        gradient: 'linear-gradient(135deg,#0f172a,#1e3a5f,#1a1a2e)',
+        tag: 'Tips & Trik',
+        tagColor: '#6ee7b7',
+        excerpt: 'Punya kendaraan yang kinclong dan wajah yang segar bukan cuma soal gaya, tapi juga soal kepercayaan diri.',
+        content: `
+          <p>Punya kendaraan yang kinclong dan wajah yang segar bukan cuma soal gaya, tapi juga soal kepercayaan diri. Di tengah kesibukan sekolah dan aktivitas luar ruangan, debu dan polusi seringkali jadi musuh utama. Nah, tim VocaSpark & Glow merangkum tips praktis buat kamu:</p>
+          
+          <ol>
+            <li><strong>Jangan Biarkan Air Hujan Mengering di Motor</strong><br>Air hujan mengandung zat korosif. Biasakan membilas motor dan gunakan Pengkilat VocaSpark yang memiliki teknologi Nano-Polymer. Ini memberikan lapisan pelindung agar air dan debu tidak mudah menempel (efek daun talas!).</li>
+            <li><strong>Gunakan Sabun yang Tepat (pH Balance)</strong><br>Sama seperti kulit, mencuci peralatan dapur atau bagian tertentu kendaraan butuh pH yang seimbang. Sabun Pencuci Piring kami dirancang efektif mengangkat lemak namun tetap lembut di tangan, mencegah iritasi bagi pengguna.</li>
+            <li><strong>Nutrisi Wajah Setelah Terpapar Polusi</strong><br>Setelah seharian berkendara, kulit wajah kehilangan kelembapan. Gunakan VocaSpark Radiance Serum sebelum tidur. Kandungan konsentratnya bekerja saat kamu beristirahat, mengembalikan kecerahan wajah untuk keesokan harinya.</li>
+            <li><strong>Ciptakan Suasana Nyaman di Dalam Kabin</strong><br>Bau tidak sedap di mobil bisa merusak mood. Gunakan pengharum mobil dengan bahan dasar minyak atsiri alami yang tidak menyengat di hidung. Aroma yang tepat bisa membantu meredakan stres saat macet, lho!</li>
+            <li><strong>Konsistensi adalah Kunci</strong><br>Perawatan yang baik bukan dilakukan sekali sebulan, tapi secara rutin. Investasikan sedikit waktu setiap hari dengan produk yang tepat untuk hasil yang awet dan tahan lama.</li>
+          </ol>
+          
+          <p>Dengan tips di atas dan produk yang tepat, kamu bisa tampil lebih percaya diri setiap hari. Yuk, mulai kebiasaan baik dari sekarang! 💪</p>
+        `
+      },
+      {
+        id: 'article-2',
+        title: 'Apa Itu Efek Daun Talas? Teknologi di Balik Auto-Shine',
+        date: '5 Jan 2025',
+        readTime: '4 min',
+        emoji: '🧪',
+        gradient: 'linear-gradient(135deg,#1a0a2e,#2d1b69)',
+        tag: 'Sains',
+        tagColor: '#a78bfa',
+        excerpt: 'Pernahkah kamu perhatikan bahwa air di atas daun talas selalu berbentuk bulatan sempurna? Fenomena ini disebut efek lotus.',
+        content: `
+          <p>Pernahkah kamu perhatikan bahwa air di atas daun talas selalu berbentuk bulatan sempurna dan tidak pernah membasahi permukaan daunnya? Fenomena ini disebut <strong>efek lotus</strong> atau <strong>efek daun talas (hydrophobic effect)</strong>.</p>
+          
+          <p>Secara ilmiah, permukaan daun talas memiliki struktur mikro dan nano yang membuat air tidak bisa menempel. Air langsung menggelinding dan membawa serta kotoran yang ada di permukaan. Inilah yang disebut "self-cleaning effect".</p>
+          
+          <p><strong>Bagaimana VocaSpark menerapkan ini?</strong></p>
+          
+          <p>Produk Auto-Shine Tech kami menggunakan teknologi <strong>Nano-Polymer</strong> yang meniru struktur permukaan daun talas. Ketika diaplikasikan ke permukaan kendaraan, formula kami menciptakan lapisan tipis yang bersifat hydrophobic — menolak air dan mencegah debu menempel.</p>
+          
+          <p><strong>Hasilnya?</strong> Kendaraan kamu tetap kinclong lebih lama, lebih mudah dibersihkan, dan terlindungi dari efek korosif air hujan. Sains sederhana, hasil luar biasa! 🔬</p>
+        `
+      },
+      {
+        id: 'article-3',
+        title: 'Mengapa Produk Ramah Lingkungan Itu Penting?',
+        date: '28 Dec 2024',
+        readTime: '3 min',
+        emoji: '🌱',
+        gradient: 'linear-gradient(135deg,#0a2e1a,#1b6940)',
+        tag: 'Lingkungan',
+        tagColor: '#6ee7b7',
+        excerpt: 'Di era perubahan iklim, setiap pilihan konsumsi kita memiliki dampak. Termasuk pilihan sabun dan produk perawatan.',
+        content: `
+          <p>Di era perubahan iklim, setiap pilihan konsumsi kita memiliki dampak. Termasuk pilihan sabun dan produk perawatan yang kita gunakan sehari-hari.</p>
+          
+          <p><strong>Fakta mengejutkan:</strong> Banyak produk pembersih konvensional mengandung bahan kimia yang sulit terurai secara alami dan mencemari sumber air. Limbah sabun yang mengandung fosfat berlebih dapat menyebabkan eutrofikasi — pertumbuhan alga berlebihan yang mematikan ekosistem perairan.</p>
+          
+          <p>Di VocaSpark & Glow, kami berkomitmen untuk menggunakan bahan-bahan yang <strong>biodegradable</strong> (mudah terurai). Sabun cuci piring Smart Cleaning kami diformulasikan tanpa fosfat berlebih dan menggunakan surfaktan yang ramah lingkungan.</p>
+          
+          <p>Pilihan kecil hari ini bisa berdampak besar untuk masa depan. Bersama VocaSpark & Glow, kamu bisa merawat barang-barangmu sekaligus merawat bumi. 🌍</p>
+        `
+      }
+    ];
+
+    // ===== BLOG RENDERING =====
+    function renderBlogList() {
+      const container = document.getElementById('blog-list');
+      if (!container) return;
+      container.innerHTML = articles.map(a => `
+        <div class="blog-card card-hover rounded-2xl overflow-hidden cursor-pointer flex flex-col sm:flex-row" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);" onclick="navigateTo('${a.id}')">
+          <div class="overflow-hidden w-full sm:w-64 h-40 sm:h-auto flex-shrink-0" style="background:${a.gradient};">
+            <div class="blog-card-img w-full h-full flex items-center justify-center p-6">
+              <span class="text-4xl sm:text-5xl">${a.emoji}</span>
+            </div>
+          </div>
+          <div class="p-5 sm:p-7 flex flex-col justify-center">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:${a.tagColor}20;color:${a.tagColor};">${a.tag}</span>
+              <span class="text-xs font-jakarta" style="color:#64748b;">${a.date}</span>
+              <span class="text-xs font-jakarta" style="color:#64748b;">${a.readTime} read</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold font-sora mb-2" style="color:white;">${a.title}</h3>
+            <p class="text-xs sm:text-sm font-jakarta" style="color:#94a3b8;">${a.excerpt}</p>
+            <span class="mt-3 inline-flex items-center gap-1 text-xs font-semibold font-jakarta" style="color:#6ee7b7;">
+              Baca selengkapnya <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderArticle(articleId) {
+      const article = articles.find(a => a.id === articleId);
+      if (!article) return;
+      const container = document.getElementById('article-content');
+      container.innerHTML = `
+        <div class="rounded-2xl overflow-hidden mb-8" style="background:${article.gradient};">
+          <div class="w-full py-12 sm:py-16 flex items-center justify-center">
+            <span class="text-6xl sm:text-7xl">${article.emoji}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-medium font-jakarta" style="background:${article.tagColor}20;color:${article.tagColor};">${article.tag}</span>
+          <span class="text-xs font-jakarta" style="color:#64748b;">${article.date}</span>
+          <span class="text-xs font-jakarta" style="color:#64748b;">${article.readTime} read</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-sora mb-6" style="color:white;">${article.title}</h1>
+        <div class="blog-content font-jakarta" style="color:#cbd5e1;">
+          ${article.content}
+        </div>
+        <div class="mt-10 pt-8" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <p class="text-sm font-jakarta mb-4" style="color:#94a3b8;">Tertarik dengan produk yang disebutkan di artikel ini?</p>
+          <a class="btn-glow inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold font-jakarta text-white cursor-pointer" style="background:linear-gradient(135deg,#6ee7b7,#3b82f6);" onclick="openWhatsApp()">
+            <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
+            Pesan via WhatsApp
+          </a>
+        </div>
+      `;
+    }
+
+    // ===== INIT =====
+    renderFAQ();
+    lucide.createIcons();
+
+    // Add nav link hover underline colors
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.querySelector(':after') || (link.style.setProperty('--underline-color', '#6ee7b7'));
+    });
+    const style = document.createElement('style');
+    style.textContent = '.nav-link::after { background: #6ee7b7; }';
+    document.head.appendChild(style);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dc16bdae384eb9e',t:'MTc3MzQ3MTgzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
